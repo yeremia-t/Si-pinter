@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Si-Pinter Sangihe - Website Pendataan PNF</title>
+    <!-- Tailwind CSS untuk Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 pb-12">
+
+    <!-- Header Website -->
+    <header class="bg-blue-700 text-white shadow-md rounded-b-3xl">
+        <div class="max-w-4xl mx-auto px-6 py-8 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-blue-600 rounded-full">
+                    <i class="fas fa-graduation-cap text-3xl text-blue-100"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold">Si-Pinter Sangihe</h1>
+                    <p class="text-blue-200 text-sm mt-1">Sistem Pendataan Warga Belajar PNF</p>
+                    <p class="text-blue-200 text-xs">Kabupaten Kepulauan Sangihe</p>
+                </div>
+            </div>
+            
+            <!-- Tombol Login/Logout -->
+            <div id="auth-controls">
+                <button id="btn-show-login" onclick="switchView('login')" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-blue-500 shadow-sm">
+                    <i class="fas fa-lock"></i> Login Admin
+                </button>
+                <button id="btn-logout" class="hidden flex items-center gap-2 bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-blue-600">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+        
+        <!-- Notifikasi Berhasil -->
+        <div id="notification-toast" class="hidden mb-6 p-4 bg-green-100 text-green-800 rounded-lg flex items-center gap-2 border border-green-200 animate-pulse">
+            <i class="fas fa-check-circle"></i>
+            <span id="notification-text" class="font-medium"></span>
+        </div>
+
+        <!-- Tombol Kembali (Muncul saat Login/Admin) -->
+        <button id="btn-back-form" onclick="switchView('form')" class="hidden mb-6 flex items-center gap-2 text-slate-500 hover:text-blue-600 transition-colors font-medium">
+            <i class="fas fa-arrow-left"></i> Kembali ke Form Pendaftaran
+        </button>
+        
+        <!-- Menu Admin -->
+        <div id="admin-menu" class="hidden flex gap-2 mb-6 bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+            <button onclick="switchView('form')" id="btn-tab-form" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors text-slate-600 hover:bg-slate-50">
+                <i class="fas fa-user-plus"></i> Input Data Manual
+            </button>
+            <button onclick="switchView('admin')" id="btn-tab-admin" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors bg-blue-100 text-blue-700">
+                <i class="fas fa-list"></i> Dashboard Data Masuk
+            </button>
+        </div>
+
+        <!-- HALAMAN 1: FORMULIR PENDAFTARAN -->
+        <div id="view-form" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <div class="mb-6 border-b border-slate-100 pb-4">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-users text-blue-600"></i> Pendaftaran Warga Belajar Baru
+                </h2>
+                <p class="text-slate-500 text-sm mt-1">Silakan lengkapi data diri Anda di bawah ini untuk mengikuti program kesetaraan.</p>
+            </div>
+
+            <form id="registration-form" class="space-y-6">
+                <!-- Data Pribadi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fas fa-user text-slate-400 mr-1"></i> Nama Lengkap
+                        </label>
+                        <input type="text" id="input-nama" placeholder="Contoh: Manase Takalawangeng" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <p id="err-nama" class="err-msg hidden text-red-500 text-xs mt-1"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                <i class="fas fa-calendar-alt text-slate-400 mr-1"></i> Umur
+                            </label>
+                            <input type="number" id="input-umur" min="15" max="50" placeholder="15 - 50" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <p id="err-umur" class="err-msg hidden text-red-500 text-xs mt-1"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Kelamin</label>
+                            <select id="input-jk" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lokasi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 bg-slate-50 rounded-xl border border-slate-100">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fas fa-map-marker-alt text-slate-400 mr-1"></i> Kecamatan
+                        </label>
+                        <select id="input-kecamatan" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                            <option value="">-- Pilih Kecamatan di Sangihe --</option>
+                            <!-- Pilihan diisi oleh JavaScript -->
+                        </select>
+                        <p id="err-kecamatan" class="err-msg hidden text-red-500 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Desa / Kampung</label>
+                        <input type="text" id="input-kampung" placeholder="Nama Kampung/Lindongan" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <p id="err-kampung" class="err-msg hidden text-red-500 text-xs mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Pendidikan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">
+                            <i class="fas fa-book-open text-slate-400 mr-1"></i> Riwayat Pendidikan
+                        </label>
+                        <select id="input-pendidikan" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                            <option value="">-- Pilih Status Terakhir --</option>
+                            <!-- Pilihan diisi oleh JavaScript -->
+                        </select>
+                        <p id="err-pendidikan" class="err-msg hidden text-red-500 text-xs mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Kendala / Penyebab Putus Sekolah</label>
+                        <input type="text" id="input-alasan" placeholder="Contoh: Ekonomi, Transportasi Laut" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        <i class="fas fa-phone text-slate-400 mr-1"></i> Kontak / No. HP (Opsional)
+                    </label>
+                    <input type="tel" id="input-kontak" placeholder="Nomor HP kerabat atau Kepala Lindongan" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+
+                <!-- Tombol Submit -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-200">
+                        <i class="fas fa-paper-plane"></i> Kirim Data Pendaftaran
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- HALAMAN 2: LOGIN ADMIN -->
+        <div id="view-login" class="hidden max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mt-12">
+            <div class="text-center mb-8">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600 text-3xl">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">Login Admin</h2>
+                <p class="text-slate-500 text-sm mt-2">Masuk untuk mengelola data warga belajar</p>
+            </div>
+
+            <form id="form-login" class="space-y-5">
+                <div id="login-error" class="hidden p-3 bg-red-50 text-red-600 text-sm rounded-lg border border-red-100"></div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Username</label>
+                    <input type="text" id="login-username" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan username">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Password</label>
+                    <input type="password" id="login-password" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Masukkan password">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors mt-4">
+                    Masuk
+                </button>
+                <p class="text-xs text-center text-slate-400 mt-4">
+                    Gunakan username: <strong>admin</strong> | password: <strong>sangihe123</strong>
+                </p>
+            </form>
+        </div>
+
+        <!-- HALAMAN 3: DASHBOARD ADMIN (DAFTAR DATA) -->
+        <div id="view-admin" class="hidden space-y-6 mt-4">
+            <!-- Kartu Statistik -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <p class="text-slate-500 text-xs font-semibold uppercase">Total Terdata</p>
+                    <p id="stat-total" class="text-3xl font-black text-blue-600 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <p class="text-slate-500 text-xs font-semibold uppercase">Potensi Paket A</p>
+                    <p id="stat-paketA" class="text-3xl font-black text-emerald-500 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <p class="text-slate-500 text-xs font-semibold uppercase">Potensi Paket B</p>
+                    <p id="stat-paketB" class="text-3xl font-black text-amber-500 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <p class="text-slate-500 text-xs font-semibold uppercase">Potensi Paket C</p>
+                    <p id="stat-paketC" class="text-3xl font-black text-purple-500 mt-1">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Tampilan Jika Data Kosong -->
+                <div id="empty-state" class="p-12 text-center flex flex-col items-center">
+                    <div class="bg-slate-100 p-4 rounded-full mb-4">
+                        <i class="fas fa-inbox text-4xl text-slate-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-700">Belum Ada Data</h3>
+                    <p class="text-slate-500 max-w-md mx-auto mt-2">Belum ada warga belajar yang terdaftar. Data yang masuk akan otomatis muncul di sini.</p>
+                </div>
+
+                <!-- Tabel Data -->
+                <div id="table-container" class="hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
+                                <th class="p-4 font-semibold">Nama & Umur</th>
+                                <th class="p-4 font-semibold">Lokasi (Sangihe)</th>
+                                <th class="p-4 font-semibold">Pendidikan / Status</th>
+                                <th class="p-4 font-semibold text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="divide-y divide-slate-100">
+                            <!-- Data akan dimasukkan oleh JavaScript ke sini -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LOGIK JAVASCRIPT -->
+    <script>
+        // Data Master Sangihe
+        const KECAMATAN_SANGIHE = [
+            "Tahuna", "Tahuna Barat", "Tahuna Timur", 
+            "Manganitu", "Manganitu Selatan", 
+            "Tamako", "Tatoareng",
+            "Tabukan Utara", "Tabukan Tengah", "Tabukan Selatan", 
+            "Tabukan Selatan Tengah", "Tabukan Selatan Tenggara",
+            "Kendahe", "Nusa Tabukan", "Kepulauan Marore"
+        ];
+
+        const PENDIDIKAN = [
+            "Tidak Pernah Sekolah", "Tidak Tamat SD", "Tamat SD / Sederajat",
+            "Tidak Tamat SMP", "Tamat SMP / Sederajat", "Tidak Tamat SMA"
+        ];
+
+        // Variabel Penyimpanan Sementara (Database In-Memory)
+        let records = [];
+        let isAuthenticated = false;
+
+        // Inisialisasi Pilihan Kecamatan & Pendidikan
+        window.onload = () => {
+            const elKecamatan = document.getElementById('input-kecamatan');
+            KECAMATAN_SANGIHE.forEach(kec => elKecamatan.add(new Option(kec, kec)));
+            
+            const elPendidikan = document.getElementById('input-pendidikan');
+            PENDIDIKAN.forEach(edu => elPendidikan.add(new Option(edu, edu)));
+        };
+
+        // Fungsi Navigasi Halaman
+        function switchView(viewName) {
+            document.getElementById('view-form').classList.add('hidden');
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-admin').classList.add('hidden');
+            document.getElementById('btn-back-form').classList.add('hidden');
+            document.getElementById('admin-menu').classList.add('hidden');
+
+            if(viewName === 'form') {
+                document.getElementById('view-form').classList.remove('hidden');
+                if(isAuthenticated) document.getElementById('admin-menu').classList.remove('hidden');
+                
+                // Ubah gaya tombol menu admin
+                document.getElementById('btn-tab-form').className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors bg-blue-100 text-blue-700";
+                document.getElementById('btn-tab-admin').className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors text-slate-600 hover:bg-slate-50";
+            } 
+            else if (viewName === 'login') {
+                document.getElementById('view-login').classList.remove('hidden');
+                if(!isAuthenticated) document.getElementById('btn-back-form').classList.remove('hidden');
+            } 
+            else if (viewName === 'admin') {
+                document.getElementById('view-admin').classList.remove('hidden');
+                document.getElementById('admin-menu').classList.remove('hidden');
+                renderDashboard();
+                
+                // Ubah gaya tombol menu admin
+                document.getElementById('btn-tab-admin').className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors bg-blue-100 text-blue-700";
+                document.getElementById('btn-tab-form').className = "flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-colors text-slate-600 hover:bg-slate-50";
+            }
+        }
+
+        // Fungsi Menampilkan Notifikasi
+        function showToast(msg) {
+            const toast = document.getElementById('notification-toast');
+            document.getElementById('notification-text').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Fungsi Validasi & Kirim Form Pendaftaran
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Sembunyikan pesan error sebelumnya
+            document.querySelectorAll('.err-msg').forEach(el => el.classList.add('hidden'));
+
+            // Ambil Nilai
+            const nama = document.getElementById('input-nama').value.trim();
+            const umur = document.getElementById('input-umur').value;
+            const jk = document.getElementById('input-jk').value;
+            const kecamatan = document.getElementById('input-kecamatan').value;
+            const kampung = document.getElementById('input-kampung').value.trim();
+            const pendidikan = document.getElementById('input-pendidikan').value;
+            const alasan = document.getElementById('input-alasan').value;
+            const kontak = document.getElementById('input-kontak').value;
+
+            // Validasi Sederhana
+            let isValid = true;
+            if(!nama) { document.getElementById('err-nama').textContent = "Nama wajib diisi"; document.getElementById('err-nama').classList.remove('hidden'); isValid = false; }
+            if(!umur || umur < 15 || umur > 50) { document.getElementById('err-umur').textContent = "Umur harus antara 15 - 50 tahun"; document.getElementById('err-umur').classList.remove('hidden'); isValid = false; }
+            if(!kecamatan) { document.getElementById('err-kecamatan').textContent = "Kecamatan wajib dipilih"; document.getElementById('err-kecamatan').classList.remove('hidden'); isValid = false; }
+            if(!kampung) { document.getElementById('err-kampung').textContent = "Kampung wajib diisi"; document.getElementById('err-kampung').classList.remove('hidden'); isValid = false; }
+            if(!pendidikan) { document.getElementById('err-pendidikan').textContent = "Pendidikan wajib dipilih"; document.getElementById('err-pendidikan').classList.remove('hidden'); isValid = false; }
+
+            if(isValid) {
+                // Simpan Data
+                records.unshift({
+                    id: Date.now(), nama, umur, jk, kecamatan, kampung, pendidikan, alasan, kontak,
+                    tanggal: new Date().toLocaleDateString('id-ID')
+                });
+                
+                this.reset();
+                showToast("Terima kasih! Data pendaftaran berhasil dikirim.");
+                window.scrollTo(0, 0);
+            }
+        });
+
+        // Logika Login Admin
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value;
+            const pass = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error');
+
+            if(user === 'admin' && pass === 'sangihe123') {
+                isAuthenticated = true;
+                document.getElementById('btn-show-login').classList.add('hidden');
+                document.getElementById('btn-logout').classList.remove('hidden');
+                
+                this.reset();
+                errEl.classList.add('hidden');
+                showToast('Login berhasil. Selamat datang Admin!');
+                switchView('admin');
+            } else {
+                errEl.textContent = 'Username atau password salah!';
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        // Logika Logout
+        document.getElementById('btn-logout').addEventListener('click', function() {
+            isAuthenticated = false;
+            document.getElementById('btn-show-login').classList.remove('hidden');
+            document.getElementById('btn-logout').classList.add('hidden');
+            showToast('Anda telah logout dari sistem.');
+            switchView('form');
+        });
+
+        // Render Data ke Tabel Dashboard
+        function renderDashboard() {
+            const tbody = document.getElementById('table-body');
+            
+            // Hitung Statistik
+            const total = records.length;
+            const paketA = records.filter(r => r.pendidikan === 'Tidak Pernah Sekolah' || r.pendidikan === 'Tidak Tamat SD').length;
+            const paketB = records.filter(r => r.pendidikan === 'Tamat SD / Sederajat' || r.pendidikan === 'Tidak Tamat SMP').length;
+            const paketC = records.filter(r => r.pendidikan === 'Tamat SMP / Sederajat' || r.pendidikan === 'Tidak Tamat SMA').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-paketA').textContent = paketA;
+            document.getElementById('stat-paketB').textContent = paketB;
+            document.getElementById('stat-paketC').textContent = paketC;
+
+            if(total === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+                document.getElementById('table-container').classList.add('hidden');
+            } else {
+                document.getElementById('empty-state').classList.add('hidden');
+                document.getElementById('table-container').classList.remove('hidden');
+                
+                tbody.innerHTML = '';
+                records.forEach(record => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50 transition-colors border-b border-slate-100';
+                    tr.innerHTML = `
+                        <td class="p-4">
+                            <div class="font-bold text-slate-800">${record.nama}</div>
+                            <div class="text-sm text-slate-500">${record.umur} Tahun &bull; ${record.jk}</div>
+                            <div class="text-xs text-slate-400 mt-1">Diinput: ${record.tanggal}</div>
+                        </td>
+                        <td class="p-4">
+                            <div class="font-medium text-slate-700">Kec. ${record.kecamatan}</div>
+                            <div class="text-sm text-slate-500 flex items-center gap-1 mt-1">
+                                <i class="fas fa-map-marker-alt text-xs"></i> Kmp. ${record.kampung}
+                            </div>
+                        </td>
+                        <td class="p-4">
+                            <div class="inline-block px-2 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded border border-blue-100 mb-1">
+                                ${record.pendidikan}
+                            </div>
+                            <div class="text-sm text-slate-500 truncate max-w-[200px]">
+                                Kendala: ${record.alasan || '-'}
+                            </div>
+                        </td>
+                        <td class="p-4 text-center">
+                            <button onclick="deleteRecord(${record.id})" class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Hapus Data">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        // Hapus Data
+        function deleteRecord(id) {
+            if(confirm('Yakin ingin menghapus data warga belajar ini?')) {
+                records = records.filter(r => r.id !== id);
+                renderDashboard();
+                showToast('Data berhasil dihapus');
+            }
+        }
+    </script>
+</body>
+</html>
